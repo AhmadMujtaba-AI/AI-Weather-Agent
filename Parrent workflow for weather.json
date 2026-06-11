@@ -1,0 +1,167 @@
+{
+  "name": "Parrent workflow for weather",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant.\n#Tools\n-) Use \"weather\" Tool to find the weather of any city"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d510fd00-9ffb-4130-a41d-c79bf69fc0a7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "37e263e1-4383-42b9-8aaf-7f8f857a1983",
+      "name": "When chat message received",
+      "webhookId": "56534afb-2e07-4590-be91-27a8a90dc46c"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        176,
+        192
+      ],
+      "id": "ec8c69a3-ecff-4a4a-a7e3-9452451167b0",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "mHwzNbDKgh6tYWD3",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        320,
+        224
+      ],
+      "id": "f045e3fb-07bc-4bff-851b-004380d619cc",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to find weather of any city",
+        "workflowId": {
+          "__rl": true,
+          "value": "HMUUOdB2PO0KKP1x",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/HMUUOdB2PO0KKP1x",
+          "cachedResultName": "child workflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        256
+      ],
+      "id": "ab046cc5-2754-4670-a2a4-dfff84b944a7",
+      "name": "weather"
+    },
+    {
+      "parameters": {
+        "content": "Workflow 1 (Main AI Agent Workflow):\nUser ka message receive hota hai, AI Agent Groq model aur memory use karta hai, aur agar weather se related query ho to weather tool (child workflow) ko call karke jawab deta hai.\n\nWorkflow 2 (Weather Child Workflow):\nAI Agent se city ka naam receive karta hai, OpenWeatherMap se weather data fetch karta hai, phir weather ko simple readable text mein convert karke AI Agent ko return kar deta hai.",
+        "height": 336,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -544,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "1c6152ef-a506-4839-b7b0-e5a12f8a950c",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "weather": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f8cda51f-9556-4a97-ba2f-e48446b653e7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "16f211b1551ad9109bdd8464b6e9073be9492181f053b6ba81c97aff09effb6a"
+  },
+  "id": "j4kKUD7otrYf74Xk",
+  "tags": []
+}

@@ -1,0 +1,123 @@
+{
+  "name": "child workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b038d564-83f2-47e6-8231-29af86e50207",
+              "name": "query",
+              "value": "={{ $json.query }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "36275329-efab-4aa2-8ee4-78b241586a41",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "cityName": "={{ $json.query }}"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "2d40c973-53f4-4587-b5a3-9536666d328f",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "CmocK71n62qLijTK",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"Response\": \"={{ 'The weather in ' + $json.name + ', ' + $json.sys.country + ' is ' + $json.weather[0].main + ' (' + $json.weather[0].description + '). The temperature is ' + $json.main.temp + '°C, feels like ' + $json.main.feels_like + '°C, with humidity at ' + $json.main.humidity + '%. ' }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "ee186719-f60e-413a-8c28-ceb7bbe97184",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bf06252f-0fab-479f-bda3-37d70192c217",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cf9fd282-2a49-4325-952d-6f370f3e768e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "16f211b1551ad9109bdd8464b6e9073be9492181f053b6ba81c97aff09effb6a"
+  },
+  "id": "HMUUOdB2PO0KKP1x",
+  "tags": []
+}
